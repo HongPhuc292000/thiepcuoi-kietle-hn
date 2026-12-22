@@ -1,0 +1,17 @@
+{
+  "name": "thiep-cuoi-minimalism-do-dam",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bản giao diện thiệp cưới Minimalism Đỏ Đậm chạy độc lập",
+  "scripts": {
+    "dev": "node server.cjs",
+    "start": "node server.cjs",
+    "check": "node --check app.js && node --check server.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}
