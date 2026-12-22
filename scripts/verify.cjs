@@ -34,10 +34,10 @@ const fs = require('node:fs/promises');
     assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('wedding-rsvp')).guest), 'Khách kiểm tra');
     await page.getByRole('textbox', { name: 'Tên của bạn', exact: true }).fill('Khách kiểm tra');
     await page.getByRole('textbox', { name: 'Lời chúc gửi cô dâu chú rể', exact: true }).fill('Chúc hai bạn trăm năm hạnh phúc!');
-    await page.getByRole('button', { name: 'GỬI LỜI CHÚC', exact: true }).click();
-    assert.match(await page.locator('#guestbook-list > div').first().textContent(), /Khách kiểm tra/);
+    assert.equal(await page.getByRole('button', { name: 'GỬI LỜI CHÚC', exact: true }).isDisabled(), true);
+    assert.match(await page.locator('.guestbook-status').textContent(), /chưa mở nhận lời chúc/);
     await page.reload({ waitUntil: 'networkidle' });
-    assert.match(await page.locator('#guestbook-list > div').first().textContent(), /Khách kiểm tra/);
+    assert.equal(await page.evaluate(() => localStorage.getItem('wedding-wishes')), null);
     await page.getByRole('button', { name: 'Mở hộp mừng cưới', exact: true }).click();
     assert.equal(await page.getByRole('dialog', { name: 'Hộp quà mừng cưới', exact: true }).isVisible(), true);
     const downloadPromise = page.waitForEvent('download');
@@ -58,6 +58,6 @@ const fs = require('node:fs/promises');
     }
     assert.deepEqual(errors, []);
     assert.deepEqual(missing, []);
-    console.log('PASS: desktop/mobile layouts, local images/fonts, envelope, countdown, album/lightbox, RSVP, guestbook persistence, QR download.');
+    console.log('PASS: desktop/mobile layouts, local images/fonts, envelope, countdown, album/lightbox, RSVP, guestbook configuration lock, QR download.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

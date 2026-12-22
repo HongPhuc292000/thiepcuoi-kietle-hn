@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "node server.cjs",
     "start": "node server.cjs",
-    "check": "node --check app.js && node --check server.cjs"
+    "check": "node --check app.js && node --check guestbook.js && node --check guestbook-config.js && node --check server.cjs",
+    "test:guestbook": "node scripts/test-guestbook.cjs"
   },
   "engines": {
     "node": ">=20"

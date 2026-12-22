@@ -13,7 +13,7 @@ const server = http.createServer((request, response) => {
   catch { response.writeHead(400).end('Bad request'); return; }
   const relative = pathname === '/' || pathname === '/vi/mau-thiep/minimalism-do-dam/demo' ? 'index.html' : pathname.replace(/^\/+/, '');
   const file = path.resolve(root, relative);
-  const allowed = relative === 'index.html' || relative === 'app.js' || relative === 'styles.css' || relative.startsWith('assets/');
+  const allowed = ['index.html', 'app.js', 'guestbook.js', 'guestbook-config.js', 'styles.css'].includes(relative) || relative.startsWith('assets/');
   if (!file.startsWith(root + path.sep) || !allowed) { response.writeHead(404).end('Not found'); return; }
   fs.stat(file, (error, stat) => {
     if (error || !stat.isFile()) { response.writeHead(404).end('Not found'); return; }

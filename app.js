@@ -321,44 +321,7 @@
   guestName.autocomplete = 'name';
   const guestbookList = guestbookForm.nextElementSibling;
   guestbookList.id = 'guestbook-list';
-  const savedWishes = readSaved('wedding-wishes', []);
-  const wishes = Array.isArray(savedWishes) ? savedWishes.filter(wish => wish && typeof wish.name === 'string' && typeof wish.message === 'string' && typeof wish.date === 'string').slice(0, 100) : [];
-  function addWish(wish) {
-    const card = document.createElement('div');
-    card.className = 'rounded-[8px] border p-4 text-sm';
-    card.style.cssText = 'border-color:#51141955;background-color:rgba(255,255,255,.55)';
-    const row = document.createElement('div');
-    row.className = 'flex items-start justify-between';
-    const name = document.createElement('span');
-    name.className = 'font-semibold';
-    name.textContent = wish.name;
-    const date = document.createElement('span');
-    date.className = 'text-xs opacity-70';
-    date.textContent = wish.date;
-    const message = document.createElement('p');
-    message.className = 'mt-2 leading-relaxed';
-    message.style.whiteSpace = 'pre-wrap';
-    message.style.overflowWrap = 'anywhere';
-    message.textContent = wish.message;
-    row.append(name, date);
-    card.append(row, message);
-    guestbookList.prepend(card);
-  }
-  wishes.slice().reverse().forEach(addWish);
-  guestbookForm.addEventListener('submit', event => {
-    event.preventDefault();
-    const name = guestName.value.trim();
-    const message = guestMessage.value.trim();
-    if (!name || !message) { (!name ? guestName : guestMessage).focus(); return; }
-    const wish = { name, message, date: new Date().toLocaleString('vi-VN') };
-    wishes.unshift(wish);
-    wishes.length = Math.min(wishes.length, 100);
-    const stored = save('wedding-wishes', wishes);
-    addWish(wish);
-    guestbookForm.reset();
-    guestbookList.scrollTop = 0;
-    notify(stored ? 'Cảm ơn lời chúc của bạn! Đã lưu trên thiết bị này.' : 'Lời chúc đã hiển thị. Trình duyệt chưa cho phép lưu lại.');
-  });
+  window.initGuestbook({ form: guestbookForm, list: guestbookList, notify });
   const suggestions = [
     'Chúc hai bạn trăm năm hạnh phúc, luôn yêu thương và đồng hành cùng nhau trên mọi chặng đường!',
     'Chúc mừng ngày vui của hai bạn! Mong tổ ấm nhỏ luôn ngập tràn tiếng cười và những điều ngọt ngào.',

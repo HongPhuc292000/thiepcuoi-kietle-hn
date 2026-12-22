@@ -70,6 +70,14 @@ button:not(:disabled), a { cursor: pointer; }
 .rsvp-form [hidden] { display: none; }
 .primary-button { width: 100%; border: 0; border-radius: 999px; padding: 13px 20px; background: #511419; color: #fff7eb; margin-top: 10px; font: inherit; font-size: 14px; }
 #guestbook-list { max-height: 520px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #51141966 transparent; }
+.guestbook-controls { position: relative; width: min(100%, 380px); margin: 24px auto 0; padding: 12px 16px; border: 1px solid #51141922; border-radius: 10px; background: #fff7ebd9; }
+.guestbook-status { margin: 8px 0 0; font-size: 12px; line-height: 1.6; text-align: center; }
+.guestbook-honeypot { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; opacity: 0; pointer-events: none; }
+.guestbook-wish { padding: 16px; border: 1px solid #51141955; border-radius: 8px; background: #ffffff8c; font-size: 14px; overflow-wrap: anywhere; }
+.guestbook-wish-heading { display: flex; justify-content: space-between; gap: 12px; }
+.guestbook-wish time { flex-shrink: 0; font-size: 12px; opacity: .7; }
+.guestbook-wish p { margin-top: 8px; line-height: 1.6; white-space: pre-wrap; }
+.guestbook-empty { padding: 16px; text-align: center; font-size: 14px; }
 dialog.modal::backdrop { background: #180406b3; }
 .music-toggle { position: fixed; right: max(24px, env(safe-area-inset-right)); bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 45; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 1px solid #ffffff55; border-radius: 50%; color: #fff; background: linear-gradient(135deg, #744047, #511419 65%, #62232b); box-shadow: 0 3px 10px #51141944, inset 0 0 0 3px #ffffff12; transition: transform .2s, box-shadow .2s; }
 .music-toggle[hidden] { display: none; }

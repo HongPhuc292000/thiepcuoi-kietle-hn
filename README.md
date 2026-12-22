@@ -30,7 +30,7 @@ Website dùng HTML, CSS và JavaScript thuần. Không cần cài thư viện đ
 
 Ảnh, CSS và phông chữ đã lưu trong `assets/`. Bản đồ, chỉ đường và Google Calendar cần Internet.
 
-**Phạm vi:** Đây là bản sao giao diện trang demo, không bao gồm mã nguồn backend, trang quản trị, dịch vụ tạo thiệp hay AI của hệ thống gốc. Lời chúc và xác nhận tham dự lưu bằng `localStorage` trên trình duyệt hiện tại, không gửi cho cô dâu chú rể và không đồng bộ giữa các thiết bị. Nút gợi ý lời chúc dùng các câu soạn sẵn.
+**Phạm vi:** Đây là bản sao giao diện trang demo, không bao gồm mã nguồn backend, trang quản trị, dịch vụ tạo thiệp hay AI của hệ thống gốc. Xác nhận tham dự vẫn lưu bằng `localStorage` trên trình duyệt hiện tại. Sổ lời chúc đã tích hợp Google Sheets + Apps Script, chờ duyệt và đọc danh sách công khai, không dùng CAPTCHA. Cần cấu hình theo [GOOGLE-SHEETS-SETUP.md](GOOGLE-SHEETS-SETUP.md) để bật nhận lời chúc; khi chưa cấu hình, nút gửi khóa và danh sách ghi rõ là mẫu. Nút gợi ý lời chúc dùng các câu soạn sẵn.
 
 Tên, ngày cưới, địa chỉ, hình ảnh, lời chúc mẫu và thông tin ngân hàng/QR được giữ theo trang demo. Thay thông tin mẫu trước khi dùng cho thiệp thật. Tài nguyên của mẫu giữ quyền sở hữu theo nguồn gốc của chúng.
 
@@ -39,6 +39,8 @@ Tên, ngày cưới, địa chỉ, hình ảnh, lời chúc mẫu và thông tin
 - `index.html`: tên, ngày, gia đình, địa chỉ, ảnh, lịch trình, ngân hàng và các liên kết.
 - `styles.css`: các hiệu ứng và phần CSS bổ sung.
 - `app.js`: tương tác, lưu dữ liệu và thời điểm đếm ngược. Nếu đổi ngày cưới, cần cập nhật cả lịch hiển thị, liên kết Google Calendar và mốc thời gian trong file này.
+- `guestbook.js`, `guestbook-config.js`: gửi/đọc lời chúc và cấu hình công khai (URL Web App).
+- `google-apps-script/`: mã để triển khai bằng tài khoản Google; cấu hình SPREADSHEET_ID trong Script Properties.
 - `assets/wedding-music.mp3`: nhạc nền tải từ `https://cdn.chungdoi.com/music/50-nam-ve-sau.mp3`; thay file này để đổi bài hát.
 - `assets/`: tài nguyên tải về. `manifest.json` ghi lại ánh xạ URL nguồn sang file tại máy.
 - `server.cjs`: máy chủ tĩnh local, mặc định cổng 3000.
@@ -55,4 +57,6 @@ Bài kiểm tra trình duyệt dùng `playwright-core` với Chrome cài sẵn t
 node scripts/verify.cjs
 ```
 
-Kiểm tra giao diện ở chiều rộng 320, 390, 768 và 1440px; mở thiệp, album, lightbox, lưu xác nhận, lưu lời chúc sau tải lại và tải QR. Ảnh chụp kiểm tra lưu ở `artifacts/` (không đưa vào Git). Bản đồ được thay bằng nội dung giả trong bài kiểm tra để không phụ thuộc mạng; tích hợp Google Maps thực tế cần kiểm tra với Internet.
+Kiểm tra giao diện ở chiều rộng 320, 390, 768 và 1440px; mở thiệp, album, lightbox, lưu xác nhận, khóa sổ lời chúc khi chưa cấu hình và tải QR. Ảnh chụp kiểm tra lưu ở `artifacts/` (không đưa vào Git). Bản đồ được thay bằng nội dung giả trong bài kiểm tra để không phụ thuộc mạng; tích hợp Google Maps thực tế cần kiểm tra với Internet.
+
+Chạy `npm run test:guestbook` để kiểm tra logic bảo vệ Apps Script bằng mô phỏng dịch vụ; chạy `node scripts/verify-guestbook.cjs` để kiểm tra giao diện/API giả lập. Google Sheets thật phải được kiểm tra sau khi thiết lập tài khoản theo hướng dẫn.
