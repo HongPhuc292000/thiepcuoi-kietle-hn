@@ -51,6 +51,36 @@
     else music.pause();
   });
 
+  async function playOpeningChime() {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) return;
+    let context;
+    try {
+      context = new AudioContext();
+      await context.resume();
+      const start = context.currentTime;
+      // A single soft bell strike with inharmonic overtones.
+      const partials = [[880, .09, 1.25], [2381, .025, .7], [4197, .008, .35]];
+      partials.forEach(([frequency, volume, duration], index) => {
+        const oscillator = context.createOscillator();
+        const gain = context.createGain();
+        oscillator.type = 'sine';
+        oscillator.frequency.value = frequency;
+        gain.gain.setValueAtTime(0, start);
+        gain.gain.linearRampToValueAtTime(volume, start + .008);
+        gain.gain.exponentialRampToValueAtTime(.0001, start + duration);
+        oscillator.connect(gain);
+        gain.connect(context.destination);
+        if (index === 0) oscillator.onended = () => { void context.close().catch(() => {}); };
+        oscillator.start(start);
+        oscillator.stop(start + duration + .02);
+      });
+    } catch {
+      // Audio support must never prevent opening the invitation.
+      if (context && context.state !== 'closed') void context.close().catch(() => {});
+    }
+  }
+
   function scheduleAutoScroll(delay = 2600) {
     if (reduceMotion) return;
     const controller = new AbortController();
@@ -129,6 +159,7 @@
     openLink.setAttribute('aria-busy', 'true');
     openLink.setAttribute('aria-disabled', 'true');
     // Start audio within the click gesture while the opening animation plays.
+    if (animate) void playOpeningChime();
     void playMusic();
     const finish = () => {
       envelope.hidden = true;
