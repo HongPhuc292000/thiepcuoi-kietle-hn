@@ -179,7 +179,7 @@
     countdownHost.firstChild.remove();
     const values = $$('strong', countdownHost);
     const update = () => {
-      const remaining = Math.max(0, Math.floor((new Date('2027-01-23T18:00:00+07:00') - Date.now()) / 1000));
+      const remaining = Math.max(0, Math.floor((new Date('2027-01-17T09:30:00+07:00') - Date.now()) / 1000));
       const parts = [Math.floor(remaining / 86400), Math.floor(remaining / 3600) % 24, Math.floor(remaining / 60) % 60, remaining % 60];
       values.forEach((node, index) => { node.textContent = String(parts[index]).padStart(2, '0'); });
     };
@@ -322,16 +322,6 @@
   const guestbookList = guestbookForm.nextElementSibling;
   guestbookList.id = 'guestbook-list';
   window.initGuestbook({ form: guestbookForm, list: guestbookList, notify });
-  const suggestions = [
-    'Chúc hai bạn trăm năm hạnh phúc, luôn yêu thương và đồng hành cùng nhau trên mọi chặng đường!',
-    'Chúc mừng ngày vui của hai bạn! Mong tổ ấm nhỏ luôn ngập tràn tiếng cười và những điều ngọt ngào.',
-    'Chúc cô dâu chú rể mãi giữ được tình yêu ấm áp, cùng nhau viết tiếp một câu chuyện thật đẹp!'
-  ];
-  let suggestionIndex = 0;
-  const suggestionButton = $('button[title]', guestbookForm);
-  suggestionButton.title = 'Gợi ý lời chúc';
-  suggestionButton.setAttribute('aria-label', 'Gợi ý lời chúc');
-  suggestionButton.addEventListener('click', () => { guestMessage.value = suggestions[suggestionIndex++ % suggestions.length]; guestMessage.focus(); });
 
   // Match the original template's automatic name fitting after the local fonts load.
   const coupleNames = $$('h3', invitation).filter(heading => heading.style.fontFamily.includes('Viaoda Libre'));

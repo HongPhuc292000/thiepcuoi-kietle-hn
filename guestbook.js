@@ -94,8 +94,6 @@
       busy = true;
       name.readOnly = true;
       message.readOnly = true;
-      const suggestion = form.querySelector('button[title]');
-      if (suggestion) suggestion.disabled = true;
       update();
       status.textContent = 'Đang gửi lời chúc…';
       try {
@@ -112,7 +110,6 @@
         busy = false;
         name.readOnly = false;
         message.readOnly = false;
-        if (suggestion) suggestion.disabled = false;
         update();
       }
     });

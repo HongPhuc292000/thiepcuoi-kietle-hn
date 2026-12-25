@@ -17,6 +17,21 @@ function sheet_(settings) {
   if (!sheet || sheet.getRange(1, 1, 1, 5).getDisplayValues()[0].join('|') !== WISH_HEADERS.join('|')) throw new Error('CONFIG');
   return sheet;
 }
+function lastWishRow_(sheet) {
+  var last = sheet.getLastRow();
+  if (last <= 1) return 1;
+  // Checkbox FALSE values in E are not guestbook entries.
+  var data = sheet.getRange(2, 1, last - 1, 4).getValues();
+  for (var i = data.length - 1; i >= 0; i--) {
+    if (data[i].some(function (value) { return value !== '' && value !== null; })) return i + 2;
+  }
+  return 1;
+}
+function checkboxRows_(sheet, start, count) {
+  if (count <= 0) return;
+  var checkbox = SpreadsheetApp.newDataValidation().requireCheckbox().build();
+  sheet.getRange(start, 5, count, 1).setDataValidation(checkbox);
+}
 // Run manually in the editor as the owner. No HTTP route calls this function.
 function setupGuestbook() {
   var settings = settings_();
@@ -26,14 +41,45 @@ function setupGuestbook() {
   sheet_(settings); // Refuse to overwrite a sheet with an unexpected schema.
   sheet.setFrozenRows(1);
   sheet.getRange(1, 1, 1, 5).setFontWeight('bold');
-  var checkbox = SpreadsheetApp.newDataValidation().requireCheckbox().build();
-  if (sheet.getMaxRows() > 1) sheet.getRange(2, 5, sheet.getMaxRows() - 1, 1).setDataValidation(checkbox);
+  checkboxRows_(sheet, 2, lastWishRow_(sheet) - 1);
+}
+// Owner-only maintenance: preserve a full backup, then move existing wishes to row 2.
+// This function is never exposed through doGet/doPost.
+function repairGuestbookRows() {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(10000)) throw new Error('Guestbook busy. Try again shortly.');
+  try {
+    var settings = settings_();
+    var book = SpreadsheetApp.openById(settings.id);
+    var sheet = sheet_(settings);
+    var last = sheet.getLastRow();
+    if (last <= 1) return { movedRows: 0 };
+    var saved = sheet.getRange(2, 1, last - 1, 5).getValues().filter(function (row) {
+      return row.slice(0, 4).some(function (value) { return value !== '' && value !== null; });
+    });
+    var backupName = 'LoiChuc_backup_' + Date.now();
+    sheet.copyTo(book).setName(backupName);
+    var body = sheet.getRange(2, 1, last - 1, 5);
+    body.clearContent();
+    body.clearDataValidations();
+    if (saved.length) {
+      saved.forEach(function (row) {
+        if (typeof row[1] === 'string') row[1] = literal_(row[1]);
+        if (typeof row[2] === 'string') row[2] = literal_(row[2]);
+      });
+      sheet.getRange(2, 1, saved.length, 5).setValues(saved);
+      checkboxRows_(sheet, 2, saved.length);
+    }
+    SpreadsheetApp.flush();
+    console.log(JSON.stringify({ backup: backupName, movedRows: saved.length, firstRow: saved.length ? 2 : null }));
+    return { backup: backupName, movedRows: saved.length };
+  } finally { lock.releaseLock(); }
 }
 function doGet(e) {
   try {
     if (!e || !e.parameter || e.parameter.action !== 'list') return json_({ ok: false, code: 'VALIDATION' });
     var sheet = sheet_(settings_());
-    var count = sheet.getLastRow() - 1;
+    var count = lastWishRow_(sheet) - 1;
     if (count <= 0) return json_({ ok: true, wishes: [] });
     if (count > MAX_WISHES) throw new Error('CAPACITY');
     var values = sheet.getRange(2, 1, count, 5).getValues();
@@ -71,7 +117,7 @@ function doPost(e) {
     lock = LockService.getScriptLock();
     if (!lock.tryLock(5000)) throw new Error('RATE_LIMIT');
     var sheet = sheet_(settings);
-    var count = sheet.getLastRow() - 1;
+    var count = lastWishRow_(sheet) - 1;
     if (count > MAX_WISHES) throw new Error('CLOSED');
     var range = count > 0 ? sheet.getRange(2, 1, count, 5) : null;
     var rows = range ? range.getDisplayValues() : [];
@@ -93,7 +139,10 @@ function doPost(e) {
     var daily = rate.day === day ? Number(rate.daily) || 0 : 0;
     if (hourly >= 100 || daily >= 500) throw new Error('RATE_LIMIT');
     settings.props.setProperty('SUBMISSION_RATE', JSON.stringify({ hour: hour, day: day, hourly: hourly + 1, daily: daily + 1 }));
-    sheet.appendRow([id, safeName, safeMessage, new Date(), false]);
+    var nextRow = count + 2;
+    if (nextRow > sheet.getMaxRows()) sheet.insertRowsAfter(sheet.getMaxRows(), 1);
+    sheet.getRange(nextRow, 1, 1, 5).setValues([[id, safeName, safeMessage, new Date(), false]]);
+    checkboxRows_(sheet, nextRow, 1);
     SpreadsheetApp.flush();
     return json_({ ok: true, status: 'pending' });
   } catch (error) {

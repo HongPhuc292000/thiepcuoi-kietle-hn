@@ -1,4 +1,4 @@
-# Thiệp cưới Minimalism Đỏ Đậm
+# Thiệp cưới Lê Anh Kiệt & Vi Sa
 
 Bản giao diện chạy độc lập được sao chép từ mẫu công khai:
 https://chungdoi.com/vi/mau-thiep/minimalism-do-dam/demo
@@ -22,17 +22,17 @@ Website dùng HTML, CSS và JavaScript thuần. Không cần cài thư viện đ
 - Tự cuộn nhẹ khoảng 2 giây sau khi hiệu ứng mở thiệp kết thúc (2,6 giây khi mở thẳng bằng URL), tốc độ 32px/giây. Dừng khi khách cuộn, chạm, nhấn phím điều hướng hoặc tương tác; không tự cuộn nếu thiết bị bật chế độ giảm chuyển động.
 - Thông tin hai gia đình, lễ thành hôn, tiệc cưới, lịch và lịch trình.
 - Album 7 ảnh với hiệu ứng 3D, chuyển ảnh, vuốt trên điện thoại và xem toàn màn hình trong hộp thoại.
-- Đồng hồ đếm ngược đến 18:00 ngày 23/01/2027, giờ Việt Nam.
+- Thông tin lễ thành hôn Lê Anh Kiệt & Vi Sa: 09:30 Chủ nhật, ngày 17/01/2027 (10 tháng 12 năm Bính Ngọ), tại Nhà văn hóa tổ dân phố số 6, phường Yên Nghĩa, TP. Hà Nội; lịch, đếm ngược và liên kết bản đồ đồng bộ theo thiệp giấy.
 - Bản đồ, chỉ đường và thêm sự kiện vào Google Calendar.
-- Xác nhận tham dự, sổ lưu bút, gợi ý lời chúc và tải QR mừng cưới.
+- Xác nhận tham dự, sổ lưu bút và tải QR mừng cưới. Đã bỏ nút gợi ý lời chúc và liên kết footer Chung Đôi.
 - Hộp quà mừng với hai phong bì nổi nhẹ, bóng đổ và ánh sao nhấp nháy; rê chuột hoặc dùng bàn phím để phóng nhẹ và lắc phong bì theo mẫu. Nhấn/chạm để mở hộp QR.
 - Nhạc nền “50 năm về sau” theo bản demo, phát lặp khi mở thiệp, nút bật/tắt ở góc dưới bên phải. Nếu trình duyệt chặn tự phát, nhấn nút nhạc để nghe.
 
 Ảnh, CSS và phông chữ đã lưu trong `assets/`. Bản đồ, chỉ đường và Google Calendar cần Internet.
 
-**Phạm vi:** Đây là bản sao giao diện trang demo, không bao gồm mã nguồn backend, trang quản trị, dịch vụ tạo thiệp hay AI của hệ thống gốc. Xác nhận tham dự vẫn lưu bằng `localStorage` trên trình duyệt hiện tại. Sổ lời chúc đã tích hợp Google Sheets + Apps Script, chờ duyệt và đọc danh sách công khai, không dùng CAPTCHA. Cần cấu hình theo [GOOGLE-SHEETS-SETUP.md](GOOGLE-SHEETS-SETUP.md) để bật nhận lời chúc; khi chưa cấu hình, nút gửi khóa và danh sách ghi rõ là mẫu. Nút gợi ý lời chúc dùng các câu soạn sẵn.
+**Phạm vi:** Giao diện được dựng theo trang demo, không bao gồm mã nguồn backend, trang quản trị hay dịch vụ tạo thiệp của hệ thống gốc. Xác nhận tham dự vẫn lưu bằng `localStorage` trên trình duyệt hiện tại. Sổ lời chúc đã tích hợp Google Sheets + Apps Script, chờ duyệt và đọc danh sách công khai, không dùng CAPTCHA. Cấu hình theo [GOOGLE-SHEETS-SETUP.md](GOOGLE-SHEETS-SETUP.md) để bật nhận lời chúc; khi chưa cấu hình, nút gửi khóa và danh sách ghi rõ là mẫu.
 
-Tên, ngày cưới, địa chỉ, hình ảnh, lời chúc mẫu và thông tin ngân hàng/QR được giữ theo trang demo. Thay thông tin mẫu trước khi dùng cho thiệp thật. Tài nguyên của mẫu giữ quyền sở hữu theo nguồn gốc của chúng.
+Tên, gia đình, ngày giờ và địa điểm đã cập nhật theo ảnh thiệp giấy. Thông tin ngân hàng/QR vẫn theo mẫu vì ảnh không có dữ liệu thay thế. Tài nguyên của mẫu giữ quyền sở hữu theo nguồn gốc của chúng.
 
 ## Chỉnh sửa
 

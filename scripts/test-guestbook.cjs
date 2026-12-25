@@ -7,18 +7,39 @@ const headers = ['ID', 'Tên', 'Lời chúc', 'Thời gian', 'Đã duyệt'];
 let rows = [headers.slice()];
 const properties = { SPREADSHEET_ID: 'private-sheet' };
 let locked = false;
+const backups = [];
 const sheet = {
-  getLastRow: () => rows.length,
+  getLastRow: () => {
+    for (let i = rows.length - 1; i >= 0; i--) if (rows[i].some(value => value !== '' && value !== null)) return i + 1;
+    return 0;
+  },
+  getMaxRows: () => Math.max(1000, rows.length),
+  insertRowsAfter: () => {},
+  copyTo: () => {
+    backups.push(rows.map(row => row.slice()));
+    return { setName: name => { assert.match(name, /^LoiChuc_backup_/); } };
+  },
   getRange: (row, col, height, width) => ({
     getValues: () => rows.slice(row - 1, row - 1 + height).map(cells => cells.slice(col - 1, col - 1 + width)),
-    getDisplayValues: () => rows.slice(row - 1, row - 1 + height).map(cells => cells.slice(col - 1, col - 1 + width).map(value => value instanceof Date ? value.toISOString() : String(value).replace(/^'(?=[=+@-])/, '')))
-  }),
-  appendRow: row => rows.push(row)
+    getDisplayValues: () => rows.slice(row - 1, row - 1 + height).map(cells => cells.slice(col - 1, col - 1 + width).map(value => value instanceof Date ? value.toISOString() : String(value).replace(/^'(?=[=+@-])/, ''))),
+    setValues: values => {
+      values.forEach((cells, i) => {
+        if (!rows[row - 1 + i]) rows[row - 1 + i] = ['', '', '', '', ''];
+        cells.forEach((value, j) => { rows[row - 1 + i][col - 1 + j] = value; });
+      });
+    },
+    setDataValidation: () => {},
+    clearDataValidations: () => {},
+    clearContent: () => {
+      for (let i = row - 1; i < row - 1 + height; i++) for (let j = col - 1; j < col - 1 + width; j++) rows[i][j] = '';
+    }
+  })
 };
 const context = vm.createContext({
   ContentService: { MimeType: { JSON: 'json' }, createTextOutput: value => ({ setMimeType: () => JSON.parse(value) }) },
   PropertiesService: { getScriptProperties: () => ({ getProperty: key => properties[key] ?? null, setProperty: (key, value) => { properties[key] = value; } }) },
-  SpreadsheetApp: { openById: () => ({ getSheetByName: () => sheet }), flush: () => {} },
+  SpreadsheetApp: { openById: () => ({ getSheetByName: () => sheet }), flush: () => {}, newDataValidation: () => ({ requireCheckbox: () => ({ build: () => ({}) }) }) },
+  console: { log: () => {} },
   LockService: { getScriptLock: () => ({ tryLock: () => { locked = true; return true; }, hasLock: () => locked, releaseLock: () => { locked = false; } }) }
 });
 vm.runInContext(fs.readFileSync('google-apps-script/Code.gs', 'utf8'), context);
@@ -55,8 +76,26 @@ assert.equal(locked, false);
 properties.GUESTBOOK_CLOSED = 'true';
 assert.equal(post().code, 'CLOSED');
 assert.equal(context.doGet({ parameter: { action: 'list' } }).ok, true);
+properties.GUESTBOOK_CLOSED = 'false';
+delete properties.SUBMISSION_RATE;
+rows = [headers.slice(), ...Array.from({ length: 999 }, () => ['', '', '', '', false])];
+assert.equal(post({ message: 'First wish with prefilled checkboxes' }).ok, true);
+assert.equal(rows[1][2], 'First wish with prefilled checkboxes', 'Checkbox-only rows must not push the first wish to row 1001');
+assert.equal(post({ message: 'Second wish with prefilled checkboxes' }).ok, true);
+assert.equal(rows[2][2], 'Second wish with prefilled checkboxes');
+const legacyDate = new Date();
+rows.push([randomUUID(), 'Legacy guest', '=1+1', legacyDate, true]);
+const repair = context.repairGuestbookRows();
+assert.equal(repair.movedRows, 3);
+assert.equal(backups.length, 1, 'Repair must create a full backup before changing data');
+assert.equal(backups[0][1000][1], 'Legacy guest');
+assert.equal(rows[3][1], 'Legacy guest', 'Legacy wish at row 1001 must move up without loss');
+assert.equal(rows[3][4], true, 'Repair must preserve moderation');
+assert.equal(rows[3][2], "'=1+1", 'Repair must preserve formula protection');
+assert.equal(sheet.getLastRow(), 4);
+assert.equal(context.doGet({ parameter: { action: 'list' } }).wishes.length, 1);
 delete properties.SPREADSHEET_ID;
 properties.GUESTBOOK_CLOSED = 'false';
 assert.equal(post().ok, false, 'Missing sheet configuration must fail closed');
 assert.equal(context.doGet({ parameter: { action: 'delete' } }).ok, false);
-console.log('PASS: moderation, private fields, validation, formula protection, idempotency, duplicate content, write limits, close switch, missing sheet configuration, lock release.');
+console.log('PASS: moderation, validation, formula protection, deduplication, limits, checkbox-only rows, consecutive writes, backup/repair of row 1001, approval preservation, lock release.');

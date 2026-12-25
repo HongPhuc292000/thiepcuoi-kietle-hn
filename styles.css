@@ -102,3 +102,30 @@ dialog.modal::backdrop { background: #180406b3; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition-duration: 0s !important; }
 }
+.wedding-schedule {
+  display: grid;
+  gap: 18px;
+  color: #ece4d8;
+  font-family: "Times New Roman", serif;
+}
+
+.wedding-schedule-item {
+  display: grid;
+  grid-template-columns: 56px 10px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.wedding-schedule-item time {
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wedding-schedule-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+}
