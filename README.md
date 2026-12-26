@@ -26,7 +26,7 @@ Website dùng HTML, CSS và JavaScript thuần. Không cần cài thư viện đ
 - Bản đồ, chỉ đường và thêm sự kiện vào Google Calendar.
 - Xác nhận tham dự, sổ lưu bút và tải QR mừng cưới. Đã bỏ nút gợi ý lời chúc và liên kết footer Chung Đôi.
 - Hộp quà mừng với hai phong bì nổi nhẹ, bóng đổ và ánh sao nhấp nháy; rê chuột hoặc dùng bàn phím để phóng nhẹ và lắc phong bì theo mẫu. Nhấn/chạm để mở hộp QR.
-- Nhạc nền “50 năm về sau” theo bản demo, phát lặp khi mở thiệp, nút bật/tắt ở góc dưới bên phải. Nếu trình duyệt chặn tự phát, nhấn nút nhạc để nghe.
+- Nhạc nền “Lễ Đường x Một Đời Mashup by Mobuds ft Wenne” từ tệp người dùng cung cấp, phát lặp khi mở thiệp, nút bật/tắt ở góc dưới bên phải. Nếu trình duyệt chặn tự phát, nhấn nút nhạc để nghe.
 
 Ảnh, CSS và phông chữ đã lưu trong `assets/`. Bản đồ, chỉ đường và Google Calendar cần Internet.
 
@@ -41,7 +41,7 @@ Tên, gia đình, ngày giờ và địa điểm đã cập nhật theo ảnh th
 - `app.js`: tương tác, lưu dữ liệu và thời điểm đếm ngược. Nếu đổi ngày cưới, cần cập nhật cả lịch hiển thị, liên kết Google Calendar và mốc thời gian trong file này.
 - `guestbook.js`, `guestbook-config.js`: gửi/đọc lời chúc và cấu hình công khai (URL Web App).
 - `google-apps-script/`: mã để triển khai bằng tài khoản Google; cấu hình SPREADSHEET_ID trong Script Properties.
-- `assets/wedding-music.mp3`: nhạc nền tải từ `https://cdn.chungdoi.com/music/50-nam-ve-sau.mp3`; thay file này để đổi bài hát.
+- `assets/wedding-music.mp3`: nhạc nền “Lễ Đường x Một Đời Mashup by Mobuds ft Wenne” do người dùng cung cấp; thay tệp này và đổi tham số `v` của đường dẫn nhạc trong `index.html` để trình duyệt tải bản mới.
 - `assets/`: tài nguyên tải về. `manifest.json` ghi lại ánh xạ URL nguồn sang file tại máy.
 - `server.cjs`: máy chủ tĩnh local, mặc định cổng 3000.
 
