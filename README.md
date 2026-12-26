@@ -32,7 +32,7 @@ Website dùng HTML, CSS và JavaScript thuần. Không cần cài thư viện đ
 
 **Phạm vi:** Giao diện được dựng theo trang demo, không bao gồm mã nguồn backend, trang quản trị hay dịch vụ tạo thiệp của hệ thống gốc. Xác nhận tham dự vẫn lưu bằng `localStorage` trên trình duyệt hiện tại. Sổ lời chúc đã tích hợp Google Sheets + Apps Script, chờ duyệt và đọc danh sách công khai, không dùng CAPTCHA. Cấu hình theo [GOOGLE-SHEETS-SETUP.md](GOOGLE-SHEETS-SETUP.md) để bật nhận lời chúc; khi chưa cấu hình, nút gửi khóa và danh sách ghi rõ là mẫu.
 
-Tên, gia đình, ngày giờ và địa điểm đã cập nhật theo ảnh thiệp giấy. Thông tin ngân hàng/QR vẫn theo mẫu vì ảnh không có dữ liệu thay thế. Tài nguyên của mẫu giữ quyền sở hữu theo nguồn gốc của chúng.
+Tên, gia đình, ngày giờ và địa điểm đã cập nhật theo ảnh thiệp giấy. Thông tin mừng cưới chú rể đã cập nhật theo người dùng cung cấp: ACB, số tài khoản 17370171, LE ANH KIET; mã QR chuyển khoản nằm tại `assets/qr-chu-re-acb-17370171.png`. Tài nguyên của mẫu giữ quyền sở hữu theo nguồn gốc của chúng.
 
 ## Chỉnh sửa
 
