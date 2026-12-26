@@ -129,3 +129,11 @@ dialog.modal::backdrop { background: #180406b3; }
   border-radius: 50%;
   background: currentColor;
 }
+
+.album-portrait-crop {
+  width: min(100%, calc((100dvh - 180px) * 2 / 3));
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  object-position: center;
+}

@@ -231,6 +231,8 @@
   function updateLightbox() {
     lightboxImage.src = photos[activePhoto].src;
     lightboxImage.alt = `Ảnh cưới ${activePhoto + 1}`;
+    lightboxImage.classList.toggle('album-portrait-crop', photos[activePhoto].dataset.portraitCrop === 'true');
+    lightboxImage.style.objectPosition = photos[activePhoto].style.objectPosition || '50% 50%';
     lightboxCounter.textContent = `${activePhoto + 1} / ${photos.length}`;
     thumbs.forEach((thumb, index) => {
       thumb.setAttribute('aria-current', String(index === activePhoto));
